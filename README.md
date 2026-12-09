@@ -78,11 +78,14 @@
 |---|---|
 | 电机 1/2/3/4 | `GPIO16 / 6 / 5 / 15` |
 | I2C（陀螺仪） | `SDA 9 / SCL 8` |
-| SPI（MPU6500） | `MOSI 18 / CLK 38 / MISO 21 / CS 17` |
+| SPI（MPU6500） | `MOSI 18 / CLK 38 / MISO 21 / CS 42` |
+| SPI（PMW3901 光流，预留） | 同一组 SPI 总线，`CS 17` |
 | 拓展 I2C（VL53L1X 激光） | `SCL 4 / SDA 3` |
 | UART（ELRS） | `TX 12 / RX 11` |
 | SBUS | `GPIO1` |
 | 电池电压 | `GPIO2`（100K+100K 分压，比值 2.0） |
+
+> **片选说明**：IMU 片选 = `GPIO42`，光流片选 = `GPIO17`，两者挂在同一组 SPI 上（SCK38 / MOSI18 / MISO21）。第 1 版 PCB 的 IMU 片选曾是 `GPIO17`，第 2 版起 17 让给光流、IMU 改用 42；Flix 固件带片选自动探测，两版 PCB 都能跑。
 
 **③ 一块板子的完整 BOM 只要 ￥80**，全部采用淘宝通用成熟件，无定制专用模块。
 
