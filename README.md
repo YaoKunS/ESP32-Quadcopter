@@ -2,7 +2,7 @@
 
 # 🚁 ESP32 开源四轴无人机 · 耀坤项目集
 
-**一块 ¥80 的 PCB，四套飞控固件通吃 —— 教学、仿真、竞技，按需切换**
+**一块 ¥80 的 PCB，四套飞控固件通吃 —— 教学、仿真、竞技、定高悬停，按需切换**
 
 ![MCU](https://img.shields.io/badge/MCU-ESP32%20%7C%20ESP32--S3-purple)
 ![Cost](https://img.shields.io/badge/%E5%A4%8D%E5%88%BB%E6%88%90%E6%9C%AC-%C2%A580-brightgreen)
@@ -38,15 +38,15 @@
 
 ## 4 套固件怎么选
 
-| 固件 | 协议栈 | 上位机 | 定高 / 悬停（规划） | 适合谁 |
+| 固件 | 协议栈 | 上位机 | 定高 / 悬停 | 适合谁 |
 |---|---|---|---|---|
 | [**YaoKun_Drone**](https://github.com/YaoKunS/ESP32-Drone) | WebSocket + HTTP | 手机浏览器 | 🚧 开发中 · 2027 发布 | 嵌入式教学、科创竞赛、算法验证 |
 | [**Flix**](https://github.com/YaoKunS/flix) | MAVLink | QGroundControl | 🚧 开发中 · 2027 发布 | 地面站、Gazebo 仿真、MAVLink 教学 |
 | [**ESP-FC**](https://github.com/YaoKunS/esp-fc) | MSP + CLI | Betaflight Configurator | 🚧 开发中 · 2027 发布 | 穿越机手感、黑匣子分析、空中调参 |
-| [**ESP-Drone**](https://github.com/YaoKunS/ESP-Drone) | CRTP | ESP-Drone APP | 🚧 开发中 · 2027 发布 | 官方 APP 生态、算法教学 |
+| [**ESP-Drone**](https://github.com/YaoKunS/ESP-Drone) | CRTP | ESP-Drone APP | **✅ 激光定高 + 光流悬停** ¹ | 想要**开箱即用的定高悬停** |
 
-> 💡 **定高与悬停功能开发中，计划 2027 年发布。**
-> 本板已预留 PMW3901 光流（SPI）与 VL53L1X 激光 TOF（I2C）接口；当前四套固件均为**纯姿态自稳 + 手动油门**——松杆不悬停、松油门掉高度，请按此预期使用。
+> ¹ **ESP-Drone 官方固件本身支持定高与悬停**：接上 PMW3901 光流（SPI）与 VL53L1X 激光 TOF（I2C）扩展板即可，本板已预留这两组接口。
+> 🚧 **自研 YaoKun_Drone / Flix / ESP-FC 三套的定高悬停：开发中，计划 2027 年发布**——这三套当前是纯姿态自稳 + 手动油门，松杆不悬停、松油门掉高度。
 
 ---
 
